@@ -31,3 +31,11 @@ def health():
 @app.post("/ask", dependencies=[Depends(check_key)])
 def ask(body: Question):
     return answer(body.question, search, llm)
+
+
+from fastapi.responses import RedirectResponse
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse("/docs")
